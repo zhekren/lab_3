@@ -11,34 +11,64 @@ Stack *create_stack(void)
     return stack;
 }
 
-void push(Stack *stack, int value)
+int push(Stack *stack, int value)
 {
+    if (stack == NULL)
+    {
+        return 0;
+    }
+
     Node *node = calloc(1, sizeof(Node));
     if (node == NULL)
     {
-        return;
+        return 0;
     }
+
     node->value = value;
     node->next = stack->top;
     stack->top = node;
+    return 1;
 }
 
-int pop(Stack *stack)
+int pop(Stack *stack, int *value)
 {
+    if (stack == NULL || stack->top == NULL)
+    {
+        return 0;
+    }
+
     Node *node = stack->top;
-    int value = node->value;
+    if (value != NULL)
+    {
+        *value = node->value;
+    }
+
     stack->top = node->next;
     free(node);
-    return value;
+    return 1;
 }
 
-int peek(Stack *stack)
+int peek(Stack *stack, int *value)
 {
-    return stack->top->value;
+    if (stack == NULL || stack->top == NULL)
+    {
+        return 0;
+    }
+
+    if (value != NULL)
+    {
+        *value = stack->top->value;
+    }
+    return 1;
 }
 
 void destroy_stack(Stack *stack)
 {
+    if (stack == NULL)
+    {
+        return;
+    }
+    
     while (stack->top != NULL)
     {
         Node *node = stack->top;

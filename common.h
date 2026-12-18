@@ -12,9 +12,9 @@ typedef struct
 } Stack;
 
 Stack *create_stack(void);
-void push(Stack *stack, int value);
-int pop(Stack *stack);
-int peek(Stack *stack);
+int push(Stack *stack, int value);
+int pop(Stack *stack, int *value);
+int peek(Stack *stack, int *value);
 void destroy_stack(Stack *stack);
 
 void insertion_sort(Stack *stack);
