@@ -3,38 +3,6 @@
 #include <stdlib.h>
 #include <time.h>
 
-double measure_insertion(char *filename)
-{
-    Stack *stack = read_stack_from_file(filename);
-    if (stack == NULL)
-    {
-        return -1;
-    }
-
-    clock_t start = clock();
-    insertion_sort(stack);
-    clock_t end = clock();
-
-    destroy_stack(stack);
-    return (double)(end - start) / CLOCKS_PER_SEC;
-}
-
-double measure_merge(char *filename)
-{
-    Stack *stack = read_stack_from_file(filename);
-    if (stack == NULL)
-    {
-        return -1;
-    }
-
-    clock_t start = clock();
-    merge_sort(stack);
-    clock_t end = clock();
-
-    destroy_stack(stack);
-    return (double)(end - start) / CLOCKS_PER_SEC;
-}
-
 int main(void)
 {
     char *files[8] = {
@@ -66,4 +34,36 @@ int main(void)
 
     fclose(out);
     return 0;
+}
+
+double measure_insertion(char *filename)
+{
+    Stack *stack = read_stack_from_file(filename);
+    if (stack == NULL)
+    {
+        return -1;
+    }
+
+    clock_t start = clock();
+    insertion_sort(stack);
+    clock_t end = clock();
+
+    destroy_stack(stack);
+    return (double)(end - start) / CLOCKS_PER_SEC;
+}
+
+double measure_merge(char *filename)
+{
+    Stack *stack = read_stack_from_file(filename);
+    if (stack == NULL)
+    {
+        return -1;
+    }
+
+    clock_t start = clock();
+    merge_sort(stack);
+    clock_t end = clock();
+
+    destroy_stack(stack);
+    return (double)(end - start) / CLOCKS_PER_SEC;
 }

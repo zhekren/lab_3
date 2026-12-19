@@ -3,6 +3,76 @@
 #include <stdlib.h>
 #include <string.h>
 
+int main(int argc, char *argv[])
+{
+    char *default_file = "data.txt";
+
+    if (argc == 3 && strcmp(argv[1], "--file") == 0)
+    {
+        show_previous_file(argv[2]);
+        return 0;
+    }
+    else if (argc > 1)
+    {
+        printf("Использование: %s [--file <имя_файла>]\n", argv[0]);
+        return 1;
+    }
+
+    int repeat = 1;
+    while (repeat)
+    {
+        Stack *stack = read_user_stack();
+        if (stack != NULL)
+        {
+            FILE *file = fopen(default_file, "w");
+            if (file != NULL)
+            {
+                fputs("Исходный ряд:\n", file);
+                fclose(file);
+            }
+            write_stack_to_file(stack, default_file);
+
+            printf("Выберите метод сортировки (1 - Прямым включением, 2 - Слиянием): ");
+            char choice[3];
+            if (fgets(choice, sizeof(choice), stdin) != NULL && choice[0] == '1')
+            {
+                insertion_sort(stack);
+            }
+            else
+            {
+                merge_sort(stack);
+            }
+
+            file = fopen(default_file, "a");
+            if (file != NULL)
+            {
+                fputs("Отсортированный ряд:\n", file);
+                fclose(file);
+            }
+            write_stack_to_file(stack, default_file);
+
+            printf("Отсортированный ряд: ");
+            print_and_restore(stack);
+            printf("Исходный и отсортированный ряды сохранены в %s\n", default_file);
+
+            destroy_stack(stack);
+        }
+
+        printf("\nПовторить работу программы? (1 - да, 0 - нет): ");
+        char answer[3];
+        if (fgets(answer, sizeof(answer), stdin) != NULL && answer[0] == '1')
+        {
+            repeat = 1;
+        }
+        else
+        {
+            repeat = 0;
+        }
+    }
+
+    return 0;
+}
+
 void print_and_restore(Stack *stack)
 {
     if (stack == NULL)
@@ -17,15 +87,9 @@ void print_and_restore(Stack *stack)
     }
 
     int value;
-    int first = 1;
     while (pop(stack, &value))
     {
-        if (first == 0)
-        {
-            printf(" ");
-        }
-        printf("%d", value);
-        first = 0;
+        printf("%d ", value);
         push(temp, value);
     }
     printf("\n");
@@ -142,74 +206,4 @@ Stack *read_user_stack(void)
     destroy_stack(temp);
 
     return result;
-}
-
-int main(int argc, char *argv[])
-{
-    char *default_file = "data.txt";
-
-    if (argc == 3 && strcmp(argv[1], "--file") == 0)
-    {
-        show_previous_file(argv[2]);
-        return 0;
-    }
-    else if (argc > 1)
-    {
-        printf("Использование: %s [--file <имя_файла>]\n", argv[0]);
-        return 1;
-    }
-
-    int repeat = 1;
-    while (repeat)
-    {
-        Stack *stack = read_user_stack();
-        if (stack != NULL)
-        {
-            FILE *file = fopen(default_file, "w");
-            if (file != NULL)
-            {
-                fputs("Исходный ряд:\n", file);
-                fclose(file);
-            }
-            write_stack_to_file(stack, default_file);
-
-            printf("Выберите метод сортировки (1 - Прямым включением, 2 - Слиянием): ");
-            char choice[64];
-            if (fgets(choice, sizeof(choice), stdin) != NULL && choice[0] == '2')
-            {
-                merge_sort(stack);
-            }
-            else
-            {
-                insertion_sort(stack);
-            }
-
-            file = fopen(default_file, "a");
-            if (file != NULL)
-            {
-                fputs("Отсортированный ряд:\n", file);
-                fclose(file);
-            }
-            write_stack_to_file(stack, default_file);
-
-            printf("Отсортированный ряд: ");
-            print_and_restore(stack);
-            printf("Исходный и отсортированный ряды сохранены в %s\n", default_file);
-
-            destroy_stack(stack);
-        }
-
-        printf("\nПовторить работу программы? (1 - да, 0 - нет): ");
-        char ans[64];
-        if (fgets(ans, sizeof(ans), stdin) != NULL && ans[0] == '1')
-        {
-            repeat = 1;
-        }
-        else
-        {
-            repeat = 0;
-        }
-    }
-
-    return 0;
 }
