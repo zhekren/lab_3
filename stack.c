@@ -3,12 +3,7 @@
 
 Stack *create_stack(void)
 {
-    Stack *stack = calloc(1, sizeof(Stack));
-    if (stack == NULL)
-    {
-        return NULL;
-    }
-    return stack;
+    return calloc(1, sizeof(Stack));
 }
 
 int push(Stack *stack, int value)
@@ -68,7 +63,7 @@ void destroy_stack(Stack *stack)
     {
         return;
     }
-    
+
     while (stack->top != NULL)
     {
         Node *node = stack->top;
