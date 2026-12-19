@@ -35,7 +35,7 @@ double measure_merge(char *filename)
     return (double)(end - start) / CLOCKS_PER_SEC;
 }
 
-int main(void)
+int writing(void)
 {
     char *files[8] = {
         "test_5.txt",
