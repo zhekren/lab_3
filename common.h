@@ -21,5 +21,11 @@ void insertion_sort(Stack *stack);
 void merge_sort(Stack *stack);
 void merge_stacks(Stack *left, Stack *right, Stack *result);
 
+void reverse_stack(Stack *stack);
 void write_stack_to_file(Stack *stack, char *filename);
 Stack *read_stack_from_file(char *filename);
+
+void print_and_restore(Stack *stack);
+void show_previous_file(char *filename);
+Stack *read_user_stack(void);
+int main(int argc, char *argv[]);
