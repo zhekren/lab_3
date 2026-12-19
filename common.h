@@ -28,4 +28,6 @@ Stack *read_stack_from_file(char *filename);
 void print_and_restore(Stack *stack);
 void show_previous_file(char *filename);
 Stack *read_user_stack(void);
-int main(int argc, char *argv[]);
+
+double measure_insertion(char *filename);
+double measure_merge(char *filename);

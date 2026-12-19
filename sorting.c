@@ -9,7 +9,7 @@ void insertion_sort(Stack *stack)
     }
 
     Stack *sorted = create_stack();
-    Stack *temp = create_steck();
+    Stack *temp = create_stack();
     int value;
 
     if (sorted == NULL || temp == NULL)
@@ -68,8 +68,8 @@ void merge_sort(Stack *stack)
     Stack *right = create_stack();
     if (left == NULL || right == NULL)
     {
-        push(stack, left);
-        push(stack, right);
+        push(stack, second);
+        push(stack, first);
         destroy_stack(left);
         destroy_stack(right);
         return;
@@ -115,12 +115,12 @@ void merge_stacks(Stack *left, Stack *right, Stack *result)
     {
         if (left_value <= right_value)
         {
-            pop(left, left_value);
+            pop(left, &left_value);
             push(buffer, left_value);
         }
         else
         {
-            pop(right, right_value);
+            pop(right, &right_value);
             push(buffer, right_value);
         }
     }
