@@ -19,6 +19,7 @@ void destroy_stack(Stack *stack);
 
 void insertion_sort(Stack *stack);
 void merge_sort(Stack *stack);
+void merge_stacks(Stack *left, Stack *right, Stack *result);
 
 void write_stack_to_file(Stack *stack, char *filename);
 Stack *read_stack_from_file(char *filename);
